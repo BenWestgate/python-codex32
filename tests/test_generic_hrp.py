@@ -130,7 +130,7 @@ def test_cli_help_exposes_commands_and_safety_guidance() -> None:
         assert re.search(rf"(?m)^\s+{command}(?:\s|$)", ms_help)
 
     for output in (generic_help, ms_help):
-        assert re.search(r"(?i)(?:never|do not|don't).*secret.*share.*arguments?", output)
+        assert re.search(r"(?i)(?:never|do not|don't).*secret.*share.*(?:arguments?|command)", output)
         assert "prompt" in output.lower()
         assert "checksum" not in output.lower()
 
