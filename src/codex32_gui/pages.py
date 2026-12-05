@@ -41,7 +41,7 @@ DONE_ICON = "object-select-symbolic"
 _ICON_STYLE = {DONE_ICON: "success", "dialog-error-symbolic": "error"}
 SEED_SIZES = ((16, "128-bit seed, 48 characters"), (32, "256-bit seed, 74 characters"))
 PRESETS = (
-    (2, 3, "Three cards, any two recover (recommended)"),
+    (2, 3, "Three cards, any two recover"),
     (3, 5, "Five cards, any three recover"),
     (0, 1, "One card"),
 )
@@ -108,8 +108,10 @@ def _page(
     *,
     actions: Gtk.Widget | None = None,
     can_pop: bool = True,
+    natural_height: bool = False,
 ) -> Adw.NavigationPage:
     scroller = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True)
+    scroller.set_propagate_natural_height(natural_height)
     scroller.set_child(Adw.Clamp(maximum_size=700, child=content, margin_start=18, margin_end=18))
     scroller.get_vadjustment().connect("changed", lambda shown: _grow(scroller, shown))
     bars = Adw.ToolbarView()
@@ -200,8 +202,10 @@ def _card(text: str, guessed: frozenset[int] = frozenset()) -> Gtk.FlowBox:
         selection_mode=Gtk.SelectionMode.NONE,
         column_spacing=8,
         row_spacing=8,
+        min_children_per_line=4,
         max_children_per_line=12,
-        halign=Gtk.Align.CENTER,
+        homogeneous=True,
+        hexpand=True,
     )
     for start in range(0, len(text), reading.GROUP):
         label = Gtk.Label(label=text[start : start + reading.GROUP])
@@ -386,7 +390,7 @@ def home(view: Adw.NavigationView) -> Adw.NavigationPage:
         ("Replace a lost card", "Make a fresh card for a set you still have enough of", _start_share),
         ("Show my master seed", "Advanced. Displays the secret itself on screen.", _start_seed),
     )
-    arts = ("sun", "lock", "potion", "dragon", "potion", "lock")
+    arts = ("sun", "lock", "potion", "dragon", "codex", "bitcoin")
     group = Adw.PreferencesGroup()
     for (label, detail, start), art in zip(tasks, arts, strict=True):
         row = Adw.ActionRow(title=label, subtitle=detail, activatable=True)
@@ -399,7 +403,7 @@ def home(view: Adw.NavigationView) -> Adw.NavigationPage:
         group,
         _note("Everything happens on this computer. codex32 never connects to the internet."),
     )
-    return _page("codex32", content)
+    return _page("codex32", content, natural_height=True)
 
 
 # --- Bitcoin Core preflight ------------------------------------------------
@@ -918,17 +922,18 @@ def _new_wallet_page(
         dialog.present(view)
 
     content = _column(
-        _title("Create a wallet for these keys", "Bitcoin Core makes it; codex32 fills it in."),
+        _title("Create a wallet for these keys", "Choose whether to encrypt the Bitcoin Core wallet file."),
         group,
         status,
         _note(
-            "Your passphrase goes straight to Bitcoin Core on standard input and nowhere else. It is "
-            "never saved, never written to a file, and never shown in the list of running programs."
+            "Wallet encryption protects this Bitcoin Core wallet file while it is locked. It does not "
+            "protect your recovery cards or make a compromised computer safe."
         ),
         _note(
-            "Forgetting this passphrase does not lose your bitcoin: your cards still recover the seed. "
-            "It protects the wallet on this computer.",
-            "success",
+            "If you forget the wallet passphrase, Bitcoin Core cannot unlock this wallet file. Your "
+            "codex32 recovery cards can recreate the wallet's keys in a new Bitcoin Core wallet, so keep "
+            "the cards safe and separate.",
+            "warning",
         ),
     )
     page = _page("New wallet", content, actions=_actions(_button("Create", go, style="suggested-action")))

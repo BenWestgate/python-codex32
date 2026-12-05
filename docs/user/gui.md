@@ -58,9 +58,9 @@ never open a Bitcoin Core wallet at all.
 
 ## Making a backup
 
-Choose how many cards you want. Three cards where any two recover the wallet is
-the recommended shape: one card can be lost, burned or stolen and your bitcoin is
-still safe, and one card on its own tells a finder nothing.
+Choose how many cards you want. With three cards where any two recover the
+wallet, one card can be lost, burned or stolen and your bitcoin is still safe,
+and one card on its own tells a finder nothing.
 
 Next, **Before you start** asks you to have one blank recovery card per card, a
 pen, and one wallet record ready. Its buttons open the printable
