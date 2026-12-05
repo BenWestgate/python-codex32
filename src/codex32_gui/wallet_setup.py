@@ -192,7 +192,7 @@ def _transferable(text: str, subject: str) -> None:
     Bitcoin-Qt sends UTF-8. Where those differ, a passphrase set or checked here
     would not be the one Bitcoin Core's own window sets or checks.
     """
-    if not text.isascii() and codecs.lookup(locale.getencoding()).name != "utf-8":
+    if not text.isascii() and codecs.lookup(locale.getpreferredencoding(False)).name != "utf-8":
         raise BitcoinCoreError(
             f"This computer's text is not stored as UTF-8, so Bitcoin Core would receive a different "
             f"{subject} than the one you typed. Use unaccented letters, digits and punctuation."
