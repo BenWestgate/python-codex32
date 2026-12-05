@@ -9,11 +9,18 @@ from typing import Any
 
 import pytest
 
-from codex32 import parse_codex32
+from codex32 import MasterSeed, parse_codex32
 from codex32._bitcoin_core import BitcoinCore, BitcoinCoreError, FingerprintMismatch
 from codex32_gui import wallet_setup
 
-_SEED = parse_codex32("MS12NAMES6XQGUZTTXKEQNJSJZV4JV3NZ5K3KWGSPHUH6EVW")
+
+def _master_seed() -> MasterSeed:
+    seed = parse_codex32("MS12NAMES6XQGUZTTXKEQNJSJZV4JV3NZ5K3KWGSPHUH6EVW")
+    assert isinstance(seed, MasterSeed)
+    return seed
+
+
+_SEED = _master_seed()
 
 PASSPHRASE = 'a pass phrase with = and "quotes"'
 

@@ -28,13 +28,14 @@ without a display and run in ordinary CI. `tools/gui_walkthrough.py` drives the
 real widgets through every task under a throwaway X server and is the cheapest
 way to see the screens without a desktop.
 
-The package carries its own budget of 2,050 logical lines, separate from the
+The package carries its own budget of 2,200 logical lines, separate from the
 5,000 the installed library keeps, and `tests/test_gui_boundaries.py` enforces
 it. The plan proposed 1,000 before the screens were written and the budget was
 1,800 before the security review of 2026-09-19; that review's remediations are
 about 250 lines, and the rest of the difference is user-facing wording in
 `pages.py`, which is the first priority this program was built for. It was
-2,000 until the **Before you start** page and handwriting key of 2026-10-03.
+2,000 until the **Before you start** page and handwriting key of 2026-10-03,
+and 2,050 until the read-back mode and early header checks of 2026-12-05.
 
 ## Claims, and how to check each one
 
