@@ -16,9 +16,9 @@ from codex32.bech32 import interpret_mixed_case
 from codex32.bip93 import (
     Secret,
     Share,
-    _checksum_for_encoded_length,
     _validate_basis_prefix,
     _validate_recovery_prefix,
+    checksum_for_encoded_length,
     parse_codex32,
     recover_secret,
 )
@@ -30,9 +30,9 @@ from codex32.errors import (
     InvalidChecksum,
     InvalidLength,
     InvalidThreshold,
+    MismatchedHrp,
     MismatchedIdentifier,
     MismatchedPayloadLength,
-    MismatchedProfile,
     MismatchedThreshold,
     SecretInRecoverySet,
 )
@@ -387,7 +387,7 @@ def _case_interpretation(
         candidate = None
     else:
         bits = (
-            5 * _checksum_for_encoded_length(artifact.hrp, len(artifact.text) - len(artifact.hrp) - 1).length
+            5 * checksum_for_encoded_length(artifact.hrp, len(artifact.text) - len(artifact.hrp) - 1).length
         )
         proposed = CorrectionCandidate(artifact, (), 1, 0, 0, None, capture_space_bits=bits)
         candidate = proposed if allowed is None or allowed(proposed) else None
@@ -669,7 +669,7 @@ def _redirected(
 
 _FRIENDLY_SET_ERRORS: dict[type[Exception], str] = {
     InvalidChecksum: "The checksum does not match.",
-    MismatchedProfile: "These strings are for different applications.",
+    MismatchedHrp: "These strings are for different applications.",
     MismatchedThreshold: "These strings require different numbers of shares.",
     MismatchedIdentifier: "These strings have different identifiers.",
     MismatchedPayloadLength: "These strings have different lengths.",
