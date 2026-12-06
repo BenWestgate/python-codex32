@@ -1,4 +1,5 @@
-# This workflow warns and then closes issues and PRs that have had no activity for a specified amount of time.
+# This workflow labels issues and PRs that have had no activity for 60 days.
+# It never closes them: a maintainer decides what to close.
 #
 # You can adjust the behavior by modifying this file.
 # For more information, see:
@@ -21,7 +22,8 @@ jobs:
     - uses: actions/stale@v5
       with:
         repo-token: ${{ secrets.GITHUB_TOKEN }}
-        stale-issue-message: 'Stale issue message'
-        stale-pr-message: 'Stale pull request message'
+        days-before-close: -1
+        stale-issue-message: 'No activity for 60 days. Is this still valid, and what does it need next?'
+        stale-pr-message: 'No activity for 60 days. Is this still needed, and what does it need next?'
         stale-issue-label: 'no-issue-activity'
         stale-pr-label: 'no-pr-activity'
