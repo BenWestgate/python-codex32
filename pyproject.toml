@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "codex32"
-version = "0.6.2"
+version = "0.7.0"
 authors = [
   { name = "Ben Westgate", email = "benwestgate@protonmail.com" },
 ]
 description = "Python reference implementation for codex32 (BIP93) and codex32-encoded master seeds."
 readme = "README.md"
-requires-python = ">=3.10,<3.16"
+requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE*"]
 maintainers = [
