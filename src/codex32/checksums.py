@@ -61,7 +61,7 @@ class Checksum:
         self.mask = (1 << self.shift) - 1
 
     def polymod(self, values, residue=1):
-        """Internal function that computes the Bech32/Codex32/CRC checksums."""
+        """Internal function that computes the Bech32/codex32/CRC checksums."""
         for value in values:
             top = residue >> self.shift
             residue = (residue & self.mask) << len(self.gen) ^ value

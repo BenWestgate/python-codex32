@@ -93,7 +93,7 @@ def chars_to_u5(bech: str) -> list[int]:
 
 
 def u5_parse(bech: str) -> tuple[str, list[int]]:
-    """Parse a Bech32/Codex32 string, and return HRP and 5-bit data."""
+    """Parse a Bech32/codex32 string, and return HRP and 5-bit data."""
     for i, ch in enumerate(bech):
         if ord(ch) < 33 or ord(ch) > 126:
             raise InvalidChar(f"non-printable U+{ord(ch):04X} at pos={i}")
@@ -107,7 +107,7 @@ def u5_parse(bech: str) -> tuple[str, list[int]]:
 
 
 def u5_decode(bech: str, encodings: list[Checksum]) -> tuple[str, list[int], Checksum]:
-    """Validate a Bech32/Codex32 string, and determine HRP and data."""
+    """Validate a Bech32/codex32 string, and determine HRP and data."""
     hrp, data = u5_parse(bech)
     e = MissingEncoding("no encoding or encodings were passed")
     for spec in encodings:
