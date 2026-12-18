@@ -79,7 +79,7 @@ generic parse-length failure.
   Canonical text removes whitespace for comparison; presentation state retains
   entered spacing and case. Grouped alignment preserves entered ownership;
   unspaced alignment minimizes character edits before disturbed groups.
-  Codex32 entry uses a separate `> ` line; correction candidates use ordinary card formatting without a prompt marker;
+  codex32 entry uses a separate `> ` line; correction candidates use ordinary card formatting without a prompt marker;
   fixed prefixes follow that marker. The `xprv` and wallet recovery paths begin
   with a frozen `MS1`; complete pasted strings may include it, while suffix-only
   input is accepted only when a frozen prefix is displayed. Later set headers
